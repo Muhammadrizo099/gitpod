@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gitpod - Always Ready to Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff8c42;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff8c42;
+        }
+
+        .login-btn {
+            background: #000;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            background: white;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            background: #ff8c42;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #e67e2a;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons img {
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* ========== SECTION WITH TEXT ========== */
+        .section {
+            padding: 60px;
+            background: white;
+            margin: 20px 0;
+        }
+
+        .section h2 {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        .section-strikethrough {
+            color: #ccc;
+            text-decoration: line-through;
+            font-size: 24px;
+        }
+
+        /* ========== THINK CI/CD SECTION ========== */
+        .cicd-section {
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            background: white;
+            gap: 60px;
+            margin: 20px 0;
+        }
+
+        .cicd-text {
+            flex: 1;
+        }
+
+        .cicd-text h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .cicd-text p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .cicd-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-secondary {
+            background: #ff8c42;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-secondary-outline {
+            background: #f0e8e0;
+            color: #333;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cicd-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .cicd-image img {
+            max-width: 100%;
+            max-height: 450px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* ========== REMOTE-FIRST SECTION ========== */
+        .remote-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px;
+            background: white;
+            margin: 20px 0;
+        }
+
+        .remote-text {
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .remote-text h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .remote-text p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .remote-image {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 450px;
+        }
+
+        .remote-image img {
+            max-width: 100%;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* ========== TESTIMONIALS SECTION ========== */
+        .testimonials {
+            padding: 60px;
+            background: white;
+            margin: 20px 0;
+        }
+
+        .testimonials h2 {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .testimonial-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .testimonial-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .author-title {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .companies-section {
+            text-align: center;
+            padding: 40px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .companies-section h3 {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 40px;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .companies-grid img {
+            max-width: 120px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        /* ========== GET STARTED SECTION ========== */
+        .get-started {
+            padding: 60px;
+            background: white;
+            margin: 20px 0;
+        }
+
+        .get-started h2 {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .get-started-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .get-started-card {
+            background: #f9f9f9;
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .get-started-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .get-started-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-git {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-gitlab {
+            background: #ff8c42;
+            color: white;
+        }
+
+        .btn-github {
+            background: #000;
+            color: white;
+        }
+
+        .btn-bitbucket {
+            background: #0052cc;
+            color: white;
+        }
+
+        .gitpod-prefix {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: monospace;
+            color: #d97706;
+            font-size: 14px;
+        }
+
+        .workspace-list {
+            list-style: none;
+        }
+
+        .workspace-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .workspace-item:last-child {
+            border-bottom: none;
+        }
+
+        .workspace-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .workspace-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .btn-launch {
+            background: #000;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #f9f9f9;
+            padding: 60px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ff8c42;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 30px;
+        }
+
+        .footer-copyright {
+            color: #999;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: #ff8c42;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .cookie-notice {
+            background: #f0f0f0;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .cookie-notice a {
+            color: #ff8c42;
+            text-decoration: none;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 30px;
+                gap: 20px;
+            }
+
+            nav {
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .hero,
+            .cicd-section {
+                flex-direction: column;
+                padding: 40px 30px;
+                gap: 30px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .cicd-text h2 {
+                font-size: 28px;
+            }
+
+            .section h2 {
+                font-size: 32px;
+            }
+
+            .get-started-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="logo">🚀 Gitpod</div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#blog">Blog</a>
+            <a href="#docs">Docs</a>
+            <a href="#changelog">Changelog</a>
+            <a href="#hiring">We're hiring</a>
+            <a href="#login" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Always Ready to Code.</h1>
+            <p>Spin up fresh, automated dev environments for each task, in the cloud, in seconds.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">Try Now</button>
+                <span>Open a workspace. Start from any Git context.</span>
+            </div>
+            <div class="social-icons">
+                <img src="12.png"GitLab icon (32x32)" width="32" height="32">
+                <img src="15.png" alt="GitHub icon (32x32)" width="32" height="32">
+                <img src="14.jfif" alt="Bitbucket icon (32x32)" width="32" height="32">
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="1.jpg" alt="3D workspace setup with monitor, keyboard, mouse, headphones (800x500)" width="800" height="500">
+        </div>
+    </section>
+
+    <!-- ========== SELECT PROJECT SECTION ========== -->
+    <section class="section">
+        <h2>Select project,<br>
+            <span class="section-strikethrough">check dependencies, checkout branch, view readme.txt, install tools, run build, run test,</span><br>
+            <strong>start coding.</strong>
+        </h2>
+    </section>
+
+    <!-- ========== CI/CD SECTION ========== -->
+    <section class="cicd-section">
+        <div class="cicd-text">
+            <h2>Think CI/CD for dev environments</h2>
+            <p>We invented prebuilds so application code, configuration and infrastructure can all be stored as machine-executable code in your git repositories and applied to dev environments automatically and continuously.</p>
+            <div class="cicd-buttons">
+                <button class="btn-secondary">More on prebuilds</button>
+                <button class="btn-secondary-outline">Documentation</button>
+            </div>
+        </div>
+        <div class="cicd-image">
+            <img src="2.png" alt="Terminal output showing compilation and installation process (700x400)" width="700" height="400">
+        </div>
+    </section>
+
+    <!-- ========== REMOTE-FIRST SECTION ========== -->
+    <section class="remote-section">
+        <div class="remote-text">
+            <h2>Remote-first. Secure by design.</h2>
+            <p>You no longer need an over-powered laptop to code. Gitpod works just as smoothly on a Chromebook or iPad. All you need is a browser. Gitpod centralizes all source code and never stores it on insecure machines and networks.</p>
+        </div>
+        <div class="remote-image">
+            <img src="3.jpg" alt="Code editor screenshot with file tree and code (1200x500)" width="1200" height="500">
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS SECTION ========== -->
+    <section class="testimonials">
+        <h2>Used by 400,000+ developers.</h2>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p>"Gitpod is incredibly cool. In my opinion, this is a big step in open source software contribution. I'm excited to see where we go from here."</p>
+                <div class="testimonial-author">
+                    <img src="111.jpg" alt="Ben Halpern avatar (40x40)" width="40" height="40" class="author-avatar">
+                    <div class="author-info">
+                        <div class="author-name">Ben Halpern</div>
+                        <div class="author-title">Creator and Co-founder @forem and @ThePracticalDev</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p>"Let's say we were overwhelmed how smooth @gitpod workspaces creation & own Docker image for workspaces worked. Plus, installing @code extensions from the store and integrating @gitlab D. That blew my mind entirely, and that it hard :)"</p>
+                <div class="testimonial-author">
+                    <img src="222.jpg" alt="Michael Friedrich avatar (40x40)" width="40" height="40" class="author-avatar">
+                    <div class="author-info">
+                        <div class="author-name">Michael Friedrich</div>
+                        <div class="author-title">Developer Evangelist @gitlab</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p>"Look at any PR (pull request) in a full coding environment where you can edit, build, and test the code, by just prepending 'gitpod.io/#' to the PR URL. Super useful for reviewing/testing stuff without having to check it out locally!"</p>
+                <div class="testimonial-author">
+                    <img src="333.jpg" alt="Julius Volz avatar (40x40)" width="40" height="40" class="author-avatar">
+                    <div class="author-info">
+                        <div class="author-name">Julius Volz</div>
+                        <div class="author-title">Creator @PrometheusIO</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="companies-section">
+            <h3>Trusted by leading companies</h3>
+            <div class="companies-grid">
+                <img src="/placeholder.svg" alt="GitLab logo (120x40)" width="120" height="40">
+                <img src="/placeholder.svg" alt="FreeCodeCamp logo (120x40)" width="120" height="40">
+                <img src="/placeholder.svg" alt="D-Wave logo (120x40)" width="120" height="40">
+                <img src="/placeholder.svg" alt="Google logo (120x40)" width="120" height="40">
+                <img src="/placeholder.svg" alt="Amazon logo (120x40)" width="120" height="40">
+                <img src="/placeholder.svg" alt="Facebook logo (120x40)" width="120" height="40">
+                <img src="/placeholder.svg" alt="Uber logo (120x40)" width="120" height="40">
+                <img src="/placeholder.svg" alt="OpenAI logo (120x40)" width="120" height="40">
+                <img src="/placeholder.svg" alt="Intel logo (120x40)" width="120" height="40">
+                <img src="/placeholder.svg" alt="THEIA logo (120x40)" width="120" height="40">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GET STARTED SECTION ========== -->
+    <section class="get-started">
+        <h2>Get started now</h2>
+
+        <div class="get-started-grid">
+            <div class="get-started-card">
+                <h3>Connect Git repository</h3>
+                <p>Select a Git provider to start with an existing project from any Git context.</p>
+
+                <div class="btn-stack">
+                    <button class="btn-git btn-gitlab">🦊 Continue with GitLab</button>
+                    <button class="btn-git btn-github">🐙 Continue with GitHub</button>
+                    <button class="btn-git btn-bitbucket">🪣 Continue with Bitbucket</button>
+                </div>
+
+                <div class="gitpod-prefix">
+                    Or prefix any GitLab, GitHub or Bitbucket URL with<br>
+                    <strong>gitpod.io/#</strong>
+                </div>
+            </div>
+
+            <div class="get-started-card">
+                <h3>Launch an example workspace</h3>
+                <p>Dive into one of our example workspaces</p>
+
+                <ul class="workspace-list">
+                    <li class="workspace-item">
+                        <span class="workspace-name">
+                            <img src="/placeholder.svg" alt="TypeScript icon (20x20)" width="20" height="20" class="workspace-icon">
+                            Node or TypeScript
+                        </span>
+                        <button class="btn-launch">Launch workspace</button>
+                    </li>
+                    <li class="workspace-item">
+                        <span class="workspace-name">
+                            <img src="/placeholder.svg" alt="Python icon (20x20)" width="20" height="20" class="workspace-icon">
+                            Python
+                        </span>
+                        <button class="btn-launch">Launch workspace</button>
+                    </li>
+                    <li class="workspace-item">
+                        <span class="workspace-name">
+                            <img src="/placeholder.svg" alt="Go icon (20x20)" width="20" height="20" class="workspace-icon">
+                            Go
+                        </span>
+                        <button class="btn-launch">Launch workspace</button>
+                    </li>
+                    <li class="workspace-item">
+                        <span class="workspace-name">
+                            <img src="/placeholder.svg" alt="Rust icon (20x20)" width="20" height="20" class="workspace-icon">
+                            Rust
+                        </span>
+                        <button class="btn-launch">Launch workspace</button>
+                    </li>
+                    <li class="workspace-item">
+                        <span class="workspace-name">
+                            <img src="/placeholder.svg" alt="Java icon (20x20)" width="20" height="20" class="workspace-icon">
+                            Java
+                        </span>
+                        <button class="btn-launch">Launch workspace</button>
+                    </li>
+                    <li class="workspace-item">
+                        <span class="workspace-name">
+                            <img src="/placeholder.svg" alt="Svelte icon (20x20)" width="20" height="20" class="workspace-icon">
+                            Svelte
+                        </span>
+                        <button class="btn-launch">Launch workspace</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Gitpod</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#changelog">Changelog</a></li>
+                    <li><a href="#self-hosted">Self-Hosted</a></li>
+                    <li><a href="#vs-github">Gitpod vs GitHub Codespaces</a></li>
+                    <li><a href="#status">Status</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Developer</h4>
+                <ul>
+                    <li><a href="#getting-started">Getting started</a></li>
+                    <li><a href="#screencasts">Screencasts</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#documentation">Documentation</a></li>
+                    <li><a href="#report-bug">Report a bug</a></li>
+                    <li><a href="#community">Community</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#media-kit">Media Kit</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#imprint">Imprint</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                <span>Copyright © 2021 Gitpod</span>
+            </div>
+            <div class="footer-social">
+                <a href="#twitter">𝕏</a>
+                <a href="#github">GitHub</a>
+                <a href="#community">Community</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cookie-notice">
+        <span>This website uses cookies to enhance the user experience. Read our <a href="#privacy">privacy policy</a> for more info.</span>
+        <button class="btn-primary" style="margin: 0;">Accept Cookies</button>
+    </div>
+</body>
+</html>
